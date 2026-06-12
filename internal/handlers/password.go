@@ -19,9 +19,15 @@ func passwordValidateHandler() http.HandlerFunc {
 		payload := map[string]string{}
 		json.NewDecoder(r.Body).Decode(&payload)
 
+		var statusCode int
 		result := svc.Validate(payload["password"])
+		if !result.Result {
+			statusCode = http.StatusBadRequest
+		} else {
+			statusCode = http.StatusOK
+		}
 
-		writeJSON(w, 200, result)
+		writeJSON(w, statusCode, result)
 	}
 }
 
