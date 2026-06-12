@@ -14,7 +14,7 @@ func NewAPI() *api {
 }
 
 func (a *api) LoadRotes() *api {
-	a.mux.HandleFunc("/password/", passwordHandler)
+	a.mux.HandleFunc("/password/", passwordValidateHandler())
 
 	return a
 }
