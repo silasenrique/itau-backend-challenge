@@ -2,12 +2,8 @@ package validators
 
 import (
 	"unicode"
+	"unicode/utf8"
 )
-
-type ValidateResult struct {
-	Result  bool     `json:"result"`
-	Warning []string `json:"warning,omitempty"`
-}
 
 type UnicodeValidate struct{}
 
@@ -49,31 +45,31 @@ func (u *UnicodeValidate) Validate(password string) *ValidateResult {
 	}
 
 	if upperScore == 0 {
-		result.Warning = append(result.Warning, ErrPassUpperInput.Error())
+		result.Warning = append(result.Warning, ErrPassUpperInput)
 	}
 
 	if lowerScore == 0 {
-		result.Warning = append(result.Warning, ErrPassLowerInput.Error())
+		result.Warning = append(result.Warning, ErrPassLowerInput)
 	}
 
 	if specialScore == 0 {
-		result.Warning = append(result.Warning, ErrPassSpecialInput.Error())
+		result.Warning = append(result.Warning, ErrPassSpecialInput)
 	}
 
 	if numberScore == 0 {
-		result.Warning = append(result.Warning, ErrPassNumberInput.Error())
+		result.Warning = append(result.Warning, ErrPassNumberInput)
 	}
 
 	if spaceScore {
-		result.Warning = append(result.Warning, ErrPassSpaceInput.Error())
+		result.Warning = append(result.Warning, ErrPassSpaceInput)
 	}
 
 	if repeatScore {
-		result.Warning = append(result.Warning, ErrPassRepeatRune.Error())
+		result.Warning = append(result.Warning, ErrPassRepeatRune)
 	}
 
-	if len(password) < 9 {
-		result.Warning = append(result.Warning, ErrPassLengthSize.Error())
+	if utf8.RuneCountInString(password) < 9 {
+		result.Warning = append(result.Warning, ErrPassLengthSize)
 	}
 
 	if len(result.Warning) == 0 {

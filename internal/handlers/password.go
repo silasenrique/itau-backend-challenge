@@ -12,7 +12,7 @@ func passwordValidateHandler() http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		svc, err := service.NewValidationService()
 		if err != nil {
-			writeJSON(w, 400, fmt.Sprintf(`{"error": "%s"}`, err))
+			writeJSON(w, http.StatusInternalServerError, fmt.Sprintf(`{"error": "%s"}`, err))
 			return
 		}
 
