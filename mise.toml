@@ -1,0 +1,6 @@
+[settings]
+env_shell_expand = true
+
+[env]
+NODE_ENV = 'dev'
+PASSWORD_VALIDATOR_TYPE = 'regex'

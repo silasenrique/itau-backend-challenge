@@ -1,6 +1,7 @@
 package validators
 
 import (
+	"strings"
 	"unicode"
 	"unicode/utf8"
 )
@@ -29,7 +30,7 @@ func (u *UnicodeValidate) Validate(password string) *ValidateResult {
 			upperScore++
 		} else if unicode.IsLower(r) {
 			lowerScore++
-		} else if unicode.IsSymbol(r) || unicode.IsPunct(r) {
+		} else if strings.ContainsRune(specialStrings, r) {
 			specialScore++
 		} else if unicode.IsDigit(r) {
 			numberScore++
@@ -37,8 +38,8 @@ func (u *UnicodeValidate) Validate(password string) *ValidateResult {
 			spaceScore = true
 		}
 
-		if _, ok := rept[r]; !ok {
-			rept[r] = rept[r] + 1
+		if index, ok := rept[r]; !ok {
+			rept[r] = index
 		} else {
 			repeatScore = true
 		}

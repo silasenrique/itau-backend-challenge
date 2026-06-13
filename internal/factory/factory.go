@@ -16,7 +16,9 @@ func NewValidatePasswordFactory() (validators.PasswordValidator, error) {
 	switch env {
 	case "unicode":
 		return validators.NewUnicodeValidate(), nil
-	case "regex", "library":
+	case "regex":
+		return validators.NewRegexValidate(), nil
+	case "library":
 		return nil, errors.New("validadr '" + env + "não implementado")
 	default:
 		return nil, errors.New("validadr '" + env + "' invalido")
