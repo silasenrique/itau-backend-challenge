@@ -21,9 +21,9 @@ Espaços em branco não são considerados caracteres válidos. A presença de qu
 
 ### PasswordValidator (interface)
 
-Contrato que recebe uma Password e retorna um `bool` indicando se a senha é válida.
+Contrato que recebe uma Password e retorna um `*ValidateResult` contendo o resultado booleano e, opcionalmente, uma lista de violações de regras.
 
-- `IsValid(password string) bool`
+- `Validate(password string) *ValidateResult`
 
 ### Unicode Validator
 
