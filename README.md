@@ -54,6 +54,11 @@ internal/
 
 ### Estratégias
 
+#### Arquitetura
+As interfaces em Go são contratos que encapsulam comportamentos, então foi utilizado o conceito de contrato de Interface para deixar o código adaptavel. Os validadores `UnicodeValidate` e `RegexValidate`, utilizam abordagens diferentes para realizar o mesmo tipo de ação, ambos implementam o metodo `Validate(password *Password) *ValidateResult` que é o contrato de comportamento da Interface.
+
+A `factory` instancia o validador correto baseado na variável de ambiente `PASSWORD_VALIDATOR_TYPE`. O `service`, através de injeção de dependência, recebe apenas o contrato da interface PasswordValidator, não o tipo concreto, respeitando o encapsulamento do comportamento.
+
 #### Testes
 - Foi construido testes de **integração** a partir da camada de API
 - Foi construido testes **unitários** para a camada `factory`, `validators` e `domain`
