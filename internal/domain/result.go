@@ -1,4 +1,4 @@
-package validators
+package domain
 
 type ValidateResult struct {
 	Result  bool     `json:"result"`

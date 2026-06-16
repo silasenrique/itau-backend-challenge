@@ -3,6 +3,8 @@ package validators
 import (
 	"fmt"
 	"regexp"
+
+	"github.com/silasenrique/pass/internal/domain"
 )
 
 const specialStrings = `!@#$%^&*()-+`
@@ -27,50 +29,23 @@ func NewRegexValidate() *RegexValidate {
 	}
 }
 
-func (v *RegexValidate) Validate(password string) *ValidateResult {
-	result := &ValidateResult{}
+func (v *RegexValidate) Validate(password *domain.Password) *domain.ValidateResult {
+	rule := &domain.Requirements{}
 
-	if !v.matchUpper.MatchString(password) {
-		result.Warning = append(result.Warning, ErrPassUpperInput)
-	}
-
-	if !v.matchLower.MatchString(password) {
-		result.Warning = append(result.Warning, ErrPassLowerInput)
-	}
-
-	if !v.matchSpecial.MatchString(password) {
-		result.Warning = append(result.Warning, ErrPassSpecialInput)
-	}
-
-	if !v.matchNumber.MatchString(password) {
-		result.Warning = append(result.Warning, ErrPassNumberInput)
-	}
-
-	if v.matchSpace.MatchString(password) {
-		result.Warning = append(result.Warning, ErrPassSpaceInput)
-	}
-
-	if !v.matchSize.MatchString(password) {
-		result.Warning = append(result.Warning, ErrPassLengthSize)
-	}
-
-	rept := map[rune]int{}
-	repeatScore := false
-	for _, r := range password {
-		if index, ok := rept[r]; !ok {
-			rept[r] = index
-		} else {
-			repeatScore = true
+	if !password.IsASCII() {
+		return &domain.ValidateResult{
+			Result:  false,
+			Warning: []string{domain.WarningNoASCIIChar},
 		}
 	}
 
-	if repeatScore {
-		result.Warning = append(result.Warning, ErrPassRepeatRune)
-	}
+	rule.Upper = v.matchUpper.MatchString(password.Value)
+	rule.Lower = v.matchLower.MatchString(password.Value)
+	rule.Special = v.matchSpecial.MatchString(password.Value)
+	rule.Numbers = v.matchNumber.MatchString(password.Value)
+	rule.Space = v.matchSpace.MatchString(password.Value)
+	rule.Size = v.matchSize.MatchString(password.Value)
+	rule.Repeated = password.ContainRepeatedRune()
 
-	if len(result.Warning) == 0 {
-		result.Result = true
-	}
-
-	return result
+	return rule.PassRequirements()
 }

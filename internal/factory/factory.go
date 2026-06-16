@@ -4,10 +4,16 @@ import (
 	"errors"
 	"os"
 
+	"github.com/silasenrique/pass/internal/domain"
 	"github.com/silasenrique/pass/internal/validators"
 )
 
-func NewValidatePasswordFactory() (validators.PasswordValidator, error) {
+var (
+	ErrValidatorNotImplemented = errors.New("validador não implementado")
+	ErrValidatorNotIncluded    = errors.New("validador não contemplado. validadores esperados: unicode, regex")
+)
+
+func NewValidatePasswordFactory() (domain.PasswordValidator, error) {
 	env := os.Getenv("PASSWORD_VALIDATOR_TYPE")
 	if env == "" {
 		env = "unicode"
@@ -18,9 +24,9 @@ func NewValidatePasswordFactory() (validators.PasswordValidator, error) {
 		return validators.NewUnicodeValidate(), nil
 	case "regex":
 		return validators.NewRegexValidate(), nil
-	case "library":
-		return nil, errors.New("validadr '" + env + "não implementado")
+	case "custom":
+		return nil, ErrValidatorNotImplemented
 	default:
-		return nil, errors.New("validadr '" + env + "' invalido")
+		return nil, ErrValidatorNotIncluded
 	}
 }
